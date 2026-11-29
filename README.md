@@ -21,9 +21,9 @@ are required. The site root opens the complete single-file game. See
 
 ## Final architecture decision
 - Host: Netlify static hosting (the game remains compatible with Ship.page).
-- Backend: **none for the current phase**.
+- Backend: **no custom backend**. Optional guest nickname registrations use Netlify Forms.
 - Do **not** add Supabase or Firebase unless the user explicitly changes this decision later.
-- Persistence: browser/iPad local storage only for now.
+- Game progress: browser/iPad local storage only. Guest registrations are separate from saves.
 - Prefer a single deployable HTML file unless there is a strong reason to split the project.
 
 ## Current implementation
@@ -31,7 +31,7 @@ are required. The site root opens the complete single-file game. See
 - Launcher/food projectile shop, coins, unlocks and equipped items.
 - Pointer/touch controls suitable for iPad/mobile and desktop.
 - Browser-local save using `localStorage`.
-- Anonymous play and a browser-local anonymous-play toggle.
+- Anonymous play, optional nickname registration on Netlify, and a browser-local anonymous-play toggle.
 - Prototype admin login exists in the recovered HTML.
 
 ## Important limitations

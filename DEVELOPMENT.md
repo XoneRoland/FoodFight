@@ -42,7 +42,7 @@ No installation or build is needed to play.
    If the host requires `index.html`, rename an upload copy to `index.html`;
    keep the development file and recovered originals in the repository.
 2. Publish through Ship.page and open the published HTTPS address in iPad Safari.
-3. Tap **PLAY ANONYMOUSLY**. Try Endless Run by dragging, then Puzzle Mode by
+3. Tap **PLAY ANONYMOUSLY**, then **PLAY WITHOUT REGISTERING**. Try Endless Run by dragging, then Puzzle Mode by
    dragging toward a target and releasing. Rotate the iPad during a puzzle.
 4. Clear a puzzle, replay it, and verify coins are awarded only on its first
    clear. Try the shop after earning enough coins, then reload to check saves.
@@ -111,25 +111,37 @@ text-safe rendering, coin/item redemption, purchase/equip, reload persistence,
 gameplay rendering with custom equipment and storage-write failure recovery.
 Physical iPad/Safari testing remains necessary before release.
 
-## Guest player details
+## Voluntary guest registration
 
-**PLAY ANONYMOUSLY** now opens a form for first name, last name and username
-before enabling gameplay. Names are required (up to 40 characters each);
-usernames use 3–24 letters, numbers or underscores. Cancel leaves play locked
-unless an existing guest session was already active. The Home button changes to
-**EDIT PLAYER DETAILS** during a session, and **END SESSION** clears those details.
+**PLAY ANONYMOUSLY** opens the guest screen. **PLAY WITHOUT REGISTERING** starts
+a session without sending anything. Players can optionally enter a nickname
+(3–24 letters, digits or underscores), check the consent box and select
+**REGISTER & PLAY**. The only player-entered field sent to Netlify is the
+nickname. This is not an account, and game progress still stays in the browser.
+A successful nickname is remembered in the current tab to prevent resubmitting
+it there; no registration details are written to `localStorage`. After a failed
+request, players can keep playing anonymously. Registration requires Netlify;
+anonymous play also works when testing locally or hosting on Ship.page.
 
-The password-protected local admin panel shows **Current local player** with the
-session's username and full name. Details stay in memory in this tab only and
-clear on reload, End Session, or when anonymous play is disabled. They are not
-written to browser storage or sent to a server. This is a guest session, not an
-account: existing coins and progress remain shared in the browser. Other tabs
-and devices are not shown in this local player panel.
+The form is defined in `Food_Fight_Development.html`, which the deploy copies
+to `dist/index.html`. In Netlify, open **EzyPlay → Forms** and confirm form
+detection is on. If it is off, select **Enable form detection** (or **Form
+detection → Enable form detection** if re-enabling it), then deploy again so
+Netlify scans the HTML. Open **Forms → guest-registration** to review entries.
+The in-game admin panel links to this dashboard but does not read submissions.
+Its browser-side password is not secure authentication. Displaying stored
+registrations in-game would need an authenticated server-side API.
 
-Run `python3 tests/guest_checks.py` with the static server running to verify the
-form, required fields, editing/cancellation, gameplay, admin display, literal
-text rendering, session cleanup and operation with storage blocked. The existing
-browser and admin suites also cover the new guest-entry step.
+Review and delete registrations promptly when no longer needed; aim to delete
+them within 30 days. In the form’s submission list, select the entries and use
+**Delete submission**, including test entries. Cleanup is manual; there is no
+automatic expiry. Avoid creating unnecessary exports or copies.
+
+Run `python3 tests/guest_checks.py` with the static server running to test
+consent, the nickname-only request, duplicate submission protection and HTTP
+and network failures without storing real entries. On a Netlify deploy, try
+both guest paths in iPad Safari, then check the dashboard for the consented test
+nickname (check Spam if missing) and delete that test entry.
 
 ## Small feature expansion (October 2026)
 
